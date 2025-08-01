@@ -8,44 +8,94 @@ import {
   Dimensions,
   SafeAreaView,
   Image,
+  Platform,
+  FlatList,
 } from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-const { height } = Dimensions.get('window');
+const { width, height } = Dimensions.get('window');
 
 const HomePage: React.FC = () => {
   const [currentRewardsIndex, setCurrentRewardsIndex] = useState(0);
   const [currentTierIndex, setCurrentTierIndex] = useState(0);
+  const insets = useSafeAreaInsets();
+
+  const tierIcons = {
+    Silver: require('../assets/Silver_Tier.png'),
+    Gold: require('../assets/Gold_Tier.png'),
+    Platinum: require('../assets/Platinum_Tier.png'),
+    Diamond: require('../assets/Diamond_Tier.png'),
+  };
 
   return (
-    <View style={styles.safeArea}>
+    <SafeAreaView style={styles.safeArea}>
       <ScrollView 
         style={styles.container}
         contentContainerStyle={styles.contentContainer}
         showsVerticalScrollIndicator={false}
       >
         {/* Hero Section */}
-        <View style={styles.heroSection}>
+        <LinearGradient
+          colors={['#4B286D', '#3C1F5A']}
+          style={styles.heroSection}
+        >
           <Text style={styles.heroTitle}>TELUS REWARDS</Text>
           <Text style={styles.heroSubtitle}>Rewards that matter to you</Text>
-          <Text style={[styles.heroSubtitle, { fontSize: 16, fontWeight: 'normal', marginTop: 20, paddingHorizontal: 20 }]}>
+          <Text style={styles.heroDescription}>
             Unlock a world of members-only perks and exclusive benefits that grow as you add more services.
           </Text>
-          <TouchableOpacity style={[styles.heroButton, { marginTop: 20 }]}>
+          <TouchableOpacity style={styles.heroButton}>
             <Text style={styles.heroButtonText}>Unlock your benefits</Text>
           </TouchableOpacity>
-        </View>
+        </LinearGradient>
 
-        {/* Rewards Summary Section */}
-        <View style={styles.summarySection}>
-          <View style={styles.summaryCard}>
-            <Text style={styles.summaryTitle}>Your Points Balance</Text>
-            <Text style={styles.summaryValue}>5,000</Text>
-            <Text style={styles.summaryLabel}>Available Points</Text>
-          </View>
-          <View style={styles.summaryCard}>
-            <Text style={styles.summaryTitle}>Recent Activity</Text>
-            <Text style={styles.summaryValue}>+250</Text>
-            <Text style={styles.summaryLabel}>Points Earned This Month</Text>
+        {/* Get to know TELUS Rewards Section */}
+        <View style={styles.getToKnowSection}>
+          <Text style={styles.getToKnowTitle}>Get to know TELUS Rewards</Text>
+          <Text style={styles.getToKnowDescription}>
+            Enjoy exclusive perks and discounts from top brands, earn points on everyday services¹, and redeem them for bill credits, gift cards, contests, and more.
+          </Text>
+          
+          <View style={styles.stepsContainer}>
+            {/* Step 1 */}
+            <View style={styles.stepItem}>
+              <View style={styles.stepNumber}>
+                <Text style={styles.stepNumberText}>1</Text>
+              </View>
+              <View style={styles.stepContent}>
+                <Text style={styles.stepTitle}>Log in to your account</Text>
+                <Text style={styles.stepDescription}>
+                  Sign in to your My TELUS account and navigate to TELUS Rewards.
+                </Text>
+              </View>
+            </View>
+
+            {/* Step 2 */}
+            <View style={styles.stepItem}>
+              <View style={styles.stepNumber}>
+                <Text style={styles.stepNumberText}>2</Text>
+              </View>
+              <View style={styles.stepContent}>
+                <Text style={styles.stepTitle}>Earn points</Text>
+                <Text style={styles.stepDescription}>
+                  Based on your tier, enjoy earning points¹ and redeem them for exclusive rewards curated for you.
+                </Text>
+              </View>
+            </View>
+
+            {/* Step 3 */}
+            <View style={styles.stepItem}>
+              <View style={styles.stepNumber}>
+                <Text style={styles.stepNumberText}>3</Text>
+              </View>
+              <View style={styles.stepContent}>
+                <Text style={styles.stepTitle}>Get rewarded</Text>
+                <Text style={styles.stepDescription}>
+                  Enjoy tier-based benefits, exclusive top brand discounts, and chances to win prizes from our Rewards catalogue.
+                </Text>
+              </View>
+            </View>
           </View>
         </View>
 
@@ -103,83 +153,55 @@ const HomePage: React.FC = () => {
         {/* Tiers Section */}
         <View style={styles.featuredSection}>
           <Text style={styles.sectionTitle}>Unlock Rewards</Text>
-          <ScrollView 
-            horizontal 
-            showsHorizontalScrollIndicator={false} 
+          <FlatList
+            horizontal
+            showsHorizontalScrollIndicator={false}
             style={styles.featuredScroll}
-            onScroll={(event) => {
+            contentContainerStyle={styles.featuredScrollContent}
+            data={['Silver', 'Gold', 'Platinum', 'Diamond']}
+            renderItem={({item: tier, index}: {item: string; index: number}) => (
+              <View key={tier} style={styles.tierCardWrapper}>
+                <LinearGradient
+                  colors={['#FFFFFF', '#F0E6FF']}
+                  style={styles.tierCard}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 1 }}
+                >
+                  <Image 
+                    source={tierIcons[tier as keyof typeof tierIcons]}
+                    style={styles.tierIcon}
+                    resizeMode="contain"
+                  />
+                  <Text style={styles.tierName}>{tier} tier</Text>
+                  <Text style={styles.tierServices}>{index + 1} TELUS Service{index > 0 ? 's' : ''}</Text>
+                  <View style={styles.benefitsList}>
+                    <Text style={styles.benefitText}>• Receive over ${(index + 1) * 150} in program value per year</Text>
+                    <Text style={styles.benefitText}>• {index === 3 ? '8' : index === 2 ? '4' : index + 1} TELUS 1-day Roaming Pass{index > 0 ? 'es' : ''}</Text>
+                    <Text style={styles.benefitText}>• Complimentary Mobile Klinik screen protector service{index > 0 ? ' and MyPet Vet Tech Consult' : ''}</Text>
+                  </View>
+                </LinearGradient>
+              </View>
+            )}
+            keyExtractor={(item: string) => item}
+            pagingEnabled
+            onMomentumScrollEnd={(event: any) => {
               const contentOffset = event.nativeEvent.contentOffset.x;
               const viewSize = event.nativeEvent.layoutMeasurement.width;
               const newIndex = Math.round(contentOffset / viewSize);
               setCurrentTierIndex(newIndex);
             }}
-            scrollEventThrottle={16}
-            pagingEnabled
-          >
-            {/* Silver Tier */}
-            <View style={styles.tierCard}>
-              <Image 
-                source={require('../assets/Silver_Tier.png')}
-                style={styles.tierIcon}
-                resizeMode="contain"
-              />
-              <Text style={styles.tierName}>Silver tier</Text>
-              <Text style={styles.tierServices}>1 TELUS Service</Text>
-              <View style={styles.benefitsList}>
-                <Text style={styles.benefitText}>• Receive over $150 in program value per year</Text>
-                <Text style={styles.benefitText}>• 1 TELUS 1-day Roaming Pass</Text>
-                <Text style={styles.benefitText}>• Complimentary Mobile Klinik screen protector service</Text>
-              </View>
-            </View>
-
-            {/* Gold Tier */}
-            <View style={styles.tierCard}>
-              <Image 
-                source={require('../assets/Gold_Tier.png')}
-                style={styles.tierIcon}
-                resizeMode="contain"
-              />
-              <Text style={styles.tierName}>Gold tier</Text>
-              <Text style={styles.tierServices}>2 TELUS Services</Text>
-              <View style={styles.benefitsList}>
-                <Text style={styles.benefitText}>• Receive over $250 in program value per year</Text>
-                <Text style={styles.benefitText}>• 2 TELUS 1-day Roaming Passes</Text>
-                <Text style={styles.benefitText}>• Complimentary Mobile Klinik screen protector service and MyPet Vet Tech Consult</Text>
-              </View>
-            </View>
-
-            {/* Platinum Tier */}
-            <View style={styles.tierCard}>
-              <Image 
-                source={require('../assets/Platinum_Tier.png')}
-                style={styles.tierIcon}
-                resizeMode="contain"
-              />
-              <Text style={styles.tierName}>Platinum tier</Text>
-              <Text style={styles.tierServices}>3 TELUS Services</Text>
-              <View style={styles.benefitsList}>
-                <Text style={styles.benefitText}>• Receive over $350 in program value per year</Text>
-                <Text style={styles.benefitText}>• 4 TELUS 1-day Roaming Passes</Text>
-                <Text style={styles.benefitText}>• Complimentary Mobile Klinik screen protector service and MyPet Vet Tech Consult</Text>
-              </View>
-            </View>
-
-            {/* Diamond Tier */}
-            <View style={styles.tierCard}>
-              <Image 
-                source={require('../assets/Diamond_Tier.png')}
-                style={styles.tierIcon}
-                resizeMode="contain"
-              />
-              <Text style={styles.tierName}>Diamond tier</Text>
-              <Text style={styles.tierServices}>4+ TELUS Services</Text>
-              <View style={styles.benefitsList}>
-                <Text style={styles.benefitText}>• Receive over $600 in program value per year</Text>
-                <Text style={styles.benefitText}>• 8 TELUS 1-day Roaming Passes</Text>
-                <Text style={styles.benefitText}>• Complimentary Mobile Klinik screen protector service and MyPet Vet Tech Consult</Text>
-              </View>
-            </View>
-          </ScrollView>
+            snapToInterval={Dimensions.get('window').width}
+            snapToAlignment="center"
+            decelerationRate="fast"
+            getItemLayout={(data: any, index: number) => ({
+              length: Dimensions.get('window').width,
+              offset: Dimensions.get('window').width * index,
+              index,
+            })}
+            initialNumToRender={3}
+            maxToRenderPerBatch={3}
+            windowSize={3}
+          />
           <View style={styles.paginationDots}>
             {[0, 1, 2, 3].map((index) => (
               <View
@@ -204,7 +226,7 @@ const HomePage: React.FC = () => {
           </TouchableOpacity>
         </View>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 };
 
@@ -219,68 +241,137 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     flexGrow: 1,
-    paddingBottom: 40,
   },
   heroSection: {
-    backgroundColor: '#4B286D',
     padding: 24,
     alignItems: 'center',
-    justifyContent: 'flex-start',
-    position: 'relative',
+    justifyContent: 'center',
+    height: height * 0.38,
+    borderBottomLeftRadius: 24,
+    borderBottomRightRadius: 24,
+    overflow: 'hidden',
   },
   heroTitle: {
-    fontSize: 24,
+    fontSize: 32,
     fontWeight: 'bold',
     color: '#fff',
     textAlign: 'center',
-    marginTop: 20,
-    marginBottom: 8,
+    marginBottom: 12,
+    fontFamily: 'Arial',
   },
   heroSubtitle: {
-    fontSize: 36,
+    fontSize: 24,
     color: '#fff',
     textAlign: 'center',
-    fontWeight: 'bold',
+    fontWeight: '600',
+    marginBottom: 16,
+    fontFamily: 'Arial',
+  },
+  heroDescription: {
+    fontSize: 16,
+    color: '#fff',
+    textAlign: 'center',
+    marginBottom: 24,
+    paddingHorizontal: 20,
+    fontFamily: 'Arial',
   },
   heroButton: {
     backgroundColor: '#2B8000',
-    paddingHorizontal: 24,
-    paddingVertical: 12,
-    borderRadius: 24,
+    paddingHorizontal: 32,
+    paddingVertical: 16,
+    borderRadius: 30,
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 4,
+      },
+      android: {
+        elevation: 4,
+      },
+    }),
   },
   heroButtonText: {
     color: '#fff',
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: 'bold',
+    fontFamily: 'Arial',
   },
-  summarySection: {
-    flexDirection: 'row',
-    padding: 16,
-    justifyContent: 'space-between',
+  getToKnowSection: {
+    paddingTop: 24,
+    paddingHorizontal: 20,
+    backgroundColor: '#fff',
   },
-  summaryCard: {
-    flex: 1,
-    backgroundColor: '#F7F7F7',
-    padding: 16,
-    margin: 8,
-    borderRadius: 12,
-    alignItems: 'center',
+  getToKnowTitle: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#4B286D',
+    marginBottom: 16,
+    fontFamily: 'Arial',
   },
-  summaryTitle: {
+  getToKnowDescription: {
     fontSize: 16,
-    fontWeight: '500',
     color: '#2B2C32',
-    marginBottom: 8,
+    lineHeight: 28,
+    marginBottom: 32,
+    fontFamily: 'Arial',
   },
-  summaryValue: {
+  stepsContainer: {
+    marginBottom: 10,
+  },
+  stepItem: {
+    flexDirection: 'row',
+    marginBottom: 32,
+    alignItems: 'flex-start',
+  },
+  stepNumber: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    borderWidth: 2,
+    borderColor: '#4B286D',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 16,
+  },
+  stepNumberText: {
     fontSize: 24,
     fontWeight: 'bold',
     color: '#4B286D',
-    marginBottom: 4,
+    fontFamily: 'Arial',
   },
-  summaryLabel: {
-    fontSize: 14,
-    color: '#6C6D75',
+  stepContent: {
+    flex: 1,
+  },
+  stepTitle: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#2B2C32',
+    marginBottom: 8,
+    fontFamily: 'Arial',
+  },
+  stepDescription: {
+    fontSize: 16,
+    color: '#2B2C32',
+    lineHeight: 24,
+    fontFamily: 'Arial',
+  },
+  learnMoreButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  learnMoreText: {
+    fontSize: 18,
+    color: '#2B8000',
+    fontWeight: '600',
+    marginRight: 8,
+    fontFamily: 'Arial',
+  },
+  learnMoreArrow: {
+    fontSize: 18,
+    color: '#2B8000',
+    fontWeight: '600',
   },
   featuredSection: {
     padding: 16,
@@ -292,8 +383,12 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   featuredScroll: {
-    marginHorizontal: -16,
-    paddingHorizontal: 16,
+    marginLeft: -5,
+    marginRight: -40,
+  },
+  featuredScrollContent: {
+    paddingLeft: 5,
+    paddingRight: 40,
   },
   featuredCard: {
     width: 200,
@@ -321,7 +416,8 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   rewardsSection: {
-    padding: 16,
+    paddingHorizontal: 16,
+    paddingBottom: 16,
   },
   rewardsTitle: {
     fontSize: 24,
@@ -352,11 +448,11 @@ const styles = StyleSheet.create({
   },
   rewardImage: {
     width: '100%',
-    height: 250,
+    height: undefined,
+    aspectRatio: 16 / 9,
     resizeMode: 'contain',
-    borderRadius: 8,
-    marginBottom: 12,
-    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    marginBottom: 16,
   },
   rewardCardTitle: {
     fontSize: 18,
@@ -381,21 +477,30 @@ const styles = StyleSheet.create({
     borderRadius: 4,
     marginHorizontal: 4,
   },
+  tierCardWrapper: {
+    width: Dimensions.get('window').width,
+    paddingLeft: 5,
+    paddingRight: 40,
+  },
   tierCard: {
-    width: Dimensions.get('window').width - 32,
+    width: '100%',
     backgroundColor: '#FFFFFF',
-    borderRadius: 12,
-    padding: 20,
-    marginRight: 16,
-    marginBottom: 16,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    borderRadius: 20,
+    padding: 24,
+    marginBottom: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...Platform.select({
+      ios: {
+        shadowColor: '#4B286D',
+        shadowOffset: { width: 0, height: 1 },
+        shadowOpacity: 0.05,
+        shadowRadius: 2,
+      },
+      android: {
+        elevation: 1,
+      },
+    }),
   },
   tierIcon: {
     width: 60,
