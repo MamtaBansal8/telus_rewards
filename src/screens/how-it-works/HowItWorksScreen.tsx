@@ -1,7 +1,8 @@
 import React, { useState, useRef } from 'react';
-import { ScrollView, View, Text, StyleSheet, TouchableOpacity, FlatList, Dimensions, Platform, Image } from 'react-native';
+import { ScrollView, View, Text, StyleSheet, TouchableOpacity, FlatList, Dimensions, Platform, Image, SafeAreaView } from 'react-native';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import LinearGradient from 'react-native-linear-gradient';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 interface Benefit {
   title: string;
@@ -109,31 +110,33 @@ const eligibleServices = [
 
 const renderBenefitItem = ({ item }: { item: Benefit }) => (
   <View style={styles.benefitCardWrapper}>
-    <LinearGradient
-      colors={['#FFFFFF', '#F0E6FF']}
-      style={styles.benefitCard}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-    >
-    <View style={styles.benefitContent}>
+    <View style={styles.benefitCard}>
+      <LinearGradient
+        colors={['#FFFFFF', '#F0E6FF']}
+        style={StyleSheet.absoluteFill}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+      />
+      <View style={styles.benefitContent}>
       <View style={styles.iconContainer}>
         <FontAwesome name={item.icon} size={30} color="#4B286D" />
       </View>
       <Text style={styles.benefitTitle}>{item.title}</Text>
       <Text style={styles.benefitDescription}>{item.description}</Text>
+      </View>
     </View>
-    </LinearGradient>
   </View>
 );
 
 const renderEarningRedeemingItem = ({ item }: { item: typeof earningRedeemingPoints[0] }) => (
   <View style={styles.earningRedeemingCardWrapper}>
-    <LinearGradient
-      colors={['#FFFFFF', '#F0E6FF']}
-      style={styles.earningRedeemingCard}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-    >
+    <View style={styles.earningRedeemingCard}>
+      <LinearGradient
+        colors={['#FFFFFF', '#F0E6FF']}
+        style={StyleSheet.absoluteFill}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+      />
       <View style={styles.benefitContent}>
         <View style={styles.iconContainer}>
           <FontAwesome name={item.icon} size={30} color="#4B286D" />
@@ -141,18 +144,19 @@ const renderEarningRedeemingItem = ({ item }: { item: typeof earningRedeemingPoi
         <Text style={styles.benefitTitle}>{item.title}</Text>
         <Text style={styles.benefitDescription}>{item.description}</Text>
       </View>
-    </LinearGradient>
+    </View>
   </View>
 );
 
 const renderEligibleServiceItem = ({ item }: { item: typeof eligibleServices[0] }) => (
   <View style={styles.serviceCardWrapper}>
-    <LinearGradient
-      colors={['#FFFFFF', '#F0E6FF']}
-      style={styles.serviceCard}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-    >
+    <View style={styles.serviceCard}>
+      <LinearGradient
+        colors={['#FFFFFF', '#F0E6FF']}
+        style={StyleSheet.absoluteFill}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+      />
       <View style={styles.benefitContent}>
         <View style={styles.iconContainer}>
           <FontAwesome name={item.icon} size={30} color="#4B286D" />
@@ -161,7 +165,7 @@ const renderEligibleServiceItem = ({ item }: { item: typeof eligibleServices[0] 
         <Text style={styles.benefitDescription}>{item.description}</Text>
         <Text style={styles.serviceLink}>{item.link}</Text>
       </View>
-    </LinearGradient>
+    </View>
   </View>
 );
 
@@ -171,12 +175,18 @@ const renderEligibleServiceItem = ({ item }: { item: typeof eligibleServices[0] 
     setCurrentPage(pageNum);
   };
 
+  const insets = useSafeAreaInsets();
+
   return (
-    <ScrollView style={styles.container}>
-      <LinearGradient
-        colors={['#4B286D', '#3C1F5A']}
-        style={styles.heroSection}
-      >
+    <SafeAreaView style={styles.safeArea}>
+      <ScrollView style={styles.container}>
+      <View style={[styles.heroSection, { paddingTop: insets.top }]}>
+        <LinearGradient
+          colors={['#4B286D', '#3C1F5A']}
+          style={StyleSheet.absoluteFill}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 0, y: 1 }}
+        />
         <View style={styles.heroContent}>
           <Text style={styles.heroTitle}>Get to know</Text>
           <Text style={styles.heroSubtitle}>TELUS Rewards</Text>
@@ -188,11 +198,11 @@ const renderEligibleServiceItem = ({ item }: { item: typeof eligibleServices[0] 
           </TouchableOpacity>
         </View>
         <Image
-          source={require('../assets/How_it_Works.png')}
+          source={require('../../assets/How_it_Works.png')}
           style={styles.heroImage}
           resizeMode="contain"
         />
-      </LinearGradient>
+      </View>
       <ScrollView 
         horizontal 
         showsHorizontalScrollIndicator={false} 
@@ -338,7 +348,8 @@ const renderEligibleServiceItem = ({ item }: { item: typeof eligibleServices[0] 
           </View>
         </View>
       )}
-    </ScrollView>
+      </ScrollView>
+    </SafeAreaView>
   );
 };
 
@@ -349,6 +360,10 @@ interface BenefitItemProps {
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: '#4B286D',
+  },
   earningRedeemingCardWrapper: {
     width: Dimensions.get('window').width - 32,
     marginRight: 16,
@@ -361,6 +376,8 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
+    backgroundColor: 'transparent',
     ...Platform.select({
       ios: {
         shadowColor: '#4B286D',
@@ -386,6 +403,8 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
+    backgroundColor: 'transparent',
     ...Platform.select({
       ios: {
         shadowColor: '#4B286D',
@@ -450,20 +469,27 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
   },
   heroSection: {
-    padding: 20,
+    borderBottomLeftRadius: 24,
+    borderBottomRightRadius: 24,
+    overflow: 'hidden',
+    paddingHorizontal: 24,
   },
   heroContent: {
     alignItems: 'center',
+    justifyContent: 'center',
+    paddingTop: 20,
+    paddingBottom: 12,
   },
   heroTitle: {
     fontSize: 36,
+    marginTop: Platform.select({ ios: 15, android: -5 }),
     fontWeight: '300',
     color: '#FFFFFF',
     marginBottom: 10,
     textAlign: 'center',
   },
   heroSubtitle: {
-    fontSize: 36,
+    fontSize: Platform.select({ ios: 32, android: 36 }),
     fontWeight: '600',
     color: '#FFFFFF',
     marginBottom: 20,
@@ -472,27 +498,28 @@ const styles = StyleSheet.create({
   heroDescription: {
     fontSize: 16,
     color: '#FFFFFF',
-    lineHeight: 24,
-    marginBottom: 30,
+    lineHeight: Platform.select({ ios: 20, android: 24 }),
+    marginBottom: 24,
     textAlign: 'center',
     paddingHorizontal: 20,
   },
   heroButton: {
     backgroundColor: '#2B8000',
-    paddingVertical: 12,
-    paddingHorizontal: 24,
+    paddingVertical: Platform.select({ ios: 10, android: 12 }),
+    paddingHorizontal: Platform.select({ ios: 20, android: 24 }),
     borderRadius: 25,
     alignSelf: 'center',
   },
   heroButtonText: {
     color: '#FFFFFF',
-    fontSize: 16,
+    fontSize: Platform.select({ ios: 14, android: 16 }),
     fontWeight: '600',
   },
   heroImage: {
     width: '100%',
     height: 180,
-    marginVertical: 10,
+    marginTop: 12,
+    marginBottom: 20,
   },
   content: {
     paddingVertical: 20,
@@ -508,9 +535,9 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   subHeaderText: {
-    fontSize: 16,
+    fontSize: Platform.select({ ios: 14, android: 16 }),
     color: '#2B2C32',
-    lineHeight: 24,
+    lineHeight: Platform.select({ ios: 20, android: 24 }),
   },
   flatListContent: {
     paddingLeft: 16,
@@ -527,6 +554,8 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
+    backgroundColor: 'transparent',
     ...Platform.select({
       ios: {
         shadowColor: '#4B286D',

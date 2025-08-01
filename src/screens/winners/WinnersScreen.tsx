@@ -18,17 +18,17 @@ const WinnersScreen = () => {
     {
       name: 'Win a $250 Amazon Gift Card',
       closingDate: 'June 30, 2025',
-      image: require('../assets/Amazon_Gift_Card__1_.png'),
+      image: require('../../assets/Amazon_Gift_Card__1_.png'),
     },
     {
       name: 'Win a Dyson V11 Cordless Stick Vacuum',
       closingDate: 'June 30, 2025',
-      image: require('../assets/Dyson_Vacuum__1_.jpg'),
+      image: require('../../assets/Dyson_Vacuum__1_.jpg'),
     },
     {
       name: 'Win a pair of Apple AirPods Max',
       closingDate: 'June 30, 2025',
-      image: require('../assets/Airpods_Max__1_.jpg'),
+      image: require('../../assets/Airpods_Max__1_.jpg'),
     },
   ];
 
@@ -52,16 +52,19 @@ const WinnersScreen = () => {
 
   return (
     <ScrollView style={styles.container}>
-      <LinearGradient
-        colors={['#4B286D', '#3C1F5A']}
-        style={styles.heroSection}
-      >
+      <View style={styles.heroSection}>
+        <LinearGradient
+          colors={['#4B286D', '#3C1F5A']}
+          style={StyleSheet.absoluteFill}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 0, y: 1 }}
+        />
         <Text style={styles.heroTitle}>Thousands of winners and counting</Text>
         <Text style={styles.heroSubtitle}>Be our next lucky winner</Text>
         <Text style={styles.heroDescription}>
           Thousands of TELUS Rewards customers have won prizes, ranging from VIP experiences, free latest tech, TELUS Services, sports tickets, and more.
         </Text>
-      </LinearGradient>
+      </View>
 
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Current contests</Text>
@@ -74,13 +77,13 @@ const WinnersScreen = () => {
           decelerationRate="fast"
         >
           {currentContests.map((contest, index) => (
-            <LinearGradient
-              key={index}
-              colors={['#FFFFFF', '#F0E6FF']}
-              style={styles.contestItem}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 1 }}
-            >
+            <View key={index} style={styles.contestItem}>
+              <LinearGradient
+                colors={['#FFFFFF', '#F0E6FF']}
+                style={StyleSheet.absoluteFill}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+              />
               <View style={styles.imageContainer}>
                 <Image source={contest.image} style={styles.contestImage} />
               </View>
@@ -91,7 +94,7 @@ const WinnersScreen = () => {
                   <Text style={styles.enterButtonText}>Log in to enter</Text>
                 </TouchableOpacity>
               </View>
-            </LinearGradient>
+            </View>
           ))}
         </ScrollView>
       </View>
@@ -127,6 +130,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     height: height * 0.32,
     overflow: 'hidden',
+    backgroundColor: 'transparent',
   },
   heroTitle: {
     fontSize: 32,
@@ -151,6 +155,7 @@ const styles = StyleSheet.create({
     marginBottom: 24,
     paddingHorizontal: 20,
     fontFamily: 'Arial',
+    lineHeight: Platform.select({ ios: 20, android: 24 }),
   },
   heroButton: {
     backgroundColor: '#2B8000',
@@ -195,6 +200,8 @@ const styles = StyleSheet.create({
     padding: 20,
     borderWidth: 1,
     borderColor: 'rgba(75, 40, 109, 0.1)',
+    overflow: 'hidden',
+    backgroundColor: 'transparent',
     ...Platform.select({
       ios: {
         shadowColor: '#4B286D',
@@ -260,13 +267,14 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontStyle: 'italic',
     marginBottom: 10,
+    lineHeight: Platform.select({ ios: 18, android: 20 }),
   },
   testimonialAuthor: {
-    fontSize: 14,
+    fontSize: Platform.select({ ios: 13, android: 14 }),
     fontWeight: 'bold',
   },
   testimonialPrize: {
-    fontSize: 14,
+    fontSize: Platform.select({ ios: 13, android: 14 }),
     color: '#666',
   },
 });

@@ -39,7 +39,7 @@ const CartScreen = () => {
           <FontAwesome name="chevron-left" size={24} color="#4B286D" />
         </TouchableOpacity>
         <Image
-          source={require('../assets/telus_logo.png')}
+          source={require('../../assets/telus_logo.png')}
           style={styles.logo}
         />
         <View style={styles.placeholder} />
@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
   noticeText: {
     fontSize: 16,
     color: '#2B2C32',
-    lineHeight: 24,
+    lineHeight: Platform.select({ ios: 20, android: 24 }),
   },
   content: {
     flex: 1,
@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 32,
-    fontWeight: 'bold',
+    fontWeight: Platform.select({ ios: '600', android: 'bold' }),
     color: '#4B286D',
     marginBottom: 24,
   },
@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
     color: '#2B2C32',
     textAlign: 'center',
     marginBottom: 32,
-    lineHeight: 28,
+    lineHeight: Platform.select({ ios: 24, android: 28 }),
   },
   continueButton: {
     backgroundColor: '#2B8000',
@@ -138,8 +138,8 @@ const styles = StyleSheet.create({
   },
   continueButtonText: {
     color: '#FFFFFF',
-    fontSize: 18,
-    fontWeight: 'bold',
+    fontSize: Platform.select({ ios: 16, android: 18 }),
+    fontWeight: Platform.select({ ios: '600', android: 'bold' }),
     textAlign: 'center',
   },
   bottomMessage: {
@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 24,
     color: '#4B286D',
-    fontWeight: '600',
+    fontWeight: Platform.select({ ios: '500', android: '600' }),
     marginRight: 16,
   },
   messageIcon: {

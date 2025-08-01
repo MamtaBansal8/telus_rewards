@@ -22,17 +22,16 @@ const HomePage: React.FC = () => {
   const insets = useSafeAreaInsets();
 
   const tierIcons = {
-    Silver: require('../assets/Silver_Tier.png'),
-    Gold: require('../assets/Gold_Tier.png'),
-    Platinum: require('../assets/Platinum_Tier.png'),
-    Diamond: require('../assets/Diamond_Tier.png'),
+    Silver: require('../../assets/Silver_Tier.png'),
+    Gold: require('../../assets/Gold_Tier.png'),
+    Platinum: require('../../assets/Platinum_Tier.png'),
+    Diamond: require('../../assets/Diamond_Tier.png'),
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <View style={[styles.container, { backgroundColor: '#4B286D' }]}>
       <ScrollView 
-        style={styles.container}
-        contentContainerStyle={styles.contentContainer}
+        contentContainerStyle={[styles.contentContainer]}
         showsVerticalScrollIndicator={false}
       >
         {/* Hero Section */}
@@ -40,14 +39,16 @@ const HomePage: React.FC = () => {
           colors={['#4B286D', '#3C1F5A']}
           style={styles.heroSection}
         >
-          <Text style={styles.heroTitle}>TELUS REWARDS</Text>
-          <Text style={styles.heroSubtitle}>Rewards that matter to you</Text>
-          <Text style={styles.heroDescription}>
-            Unlock a world of members-only perks and exclusive benefits that grow as you add more services.
-          </Text>
-          <TouchableOpacity style={styles.heroButton}>
-            <Text style={styles.heroButtonText}>Unlock your benefits</Text>
-          </TouchableOpacity>
+          <View style={styles.heroContent}>
+            <Text style={styles.heroTitle}>TELUS REWARDS</Text>
+            <Text style={styles.heroSubtitle}>Rewards that matter to you</Text>
+            <Text style={styles.heroDescription}>
+              Unlock a world of members-only perks and exclusive benefits that grow as you add more services.
+            </Text>
+            <TouchableOpacity style={styles.heroButton}>
+              <Text style={styles.heroButtonText}>Unlock your benefits</Text>
+            </TouchableOpacity>
+          </View>
         </LinearGradient>
 
         {/* Get to know TELUS Rewards Section */}
@@ -116,21 +117,21 @@ const HomePage: React.FC = () => {
             pagingEnabled
           >
             <View style={styles.rewardCard}>
-              <Image source={require('../assets/telus_perks.png')} style={styles.rewardImage} />
+              <Image source={require('../../assets/telus_perks.png')} style={styles.rewardImage} />
               <Text style={styles.rewardCardTitle}>My TELUS Perks</Text>
               <Text style={styles.rewardCardDescription}>
                 Unlock TELUS-wide benefits like a free $40 Mobile Klinik screen protector service, complimentary MyPet care, and more – just by being with TELUS Rewards.
               </Text>
             </View>
             <View style={styles.rewardCard}>
-              <Image source={require('../assets/partner_perks.png')} style={styles.rewardImage} />
+              <Image source={require('../../assets/partner_perks.png')} style={styles.rewardImage} />
               <Text style={styles.rewardCardTitle}>My Partner Perks</Text>
               <Text style={styles.rewardCardDescription}>
                 Enjoy partner perks, curated for TELUS Rewards members. Coming soon with our first partner, WestJet, bringing you exciting travel perks and more.
               </Text>
             </View>
             <View style={styles.rewardCard}>
-              <Image source={require('../assets/rewards_catalogue.png')} style={styles.rewardImage} />
+              <Image source={require('../../assets/rewards_catalogue.png')} style={styles.rewardImage} />
               <Text style={styles.rewardCardTitle}>Rewards Catalogue</Text>
               <Text style={styles.rewardCardDescription}>
                 Redeem points for 150+ catalogue items, including contests entries, bill credits, gift cards and more, plus enjoy discounts from everyday brands.
@@ -150,7 +151,7 @@ const HomePage: React.FC = () => {
           </View>
         </View>
 
-        {/* Tiers Section */}
+        {/* xc Section */}
         <View style={styles.featuredSection}>
           <Text style={styles.sectionTitle}>Unlock Rewards</Text>
           <FlatList
@@ -159,14 +160,18 @@ const HomePage: React.FC = () => {
             style={styles.featuredScroll}
             contentContainerStyle={styles.featuredScrollContent}
             data={['Silver', 'Gold', 'Platinum', 'Diamond']}
+            decelerationRate={Platform.OS === 'ios' ? 0 : 0.98}
+            snapToInterval={Dimensions.get('window').width}
+            snapToAlignment="center"
             renderItem={({item: tier, index}: {item: string; index: number}) => (
               <View key={tier} style={styles.tierCardWrapper}>
-                <LinearGradient
-                  colors={['#FFFFFF', '#F0E6FF']}
-                  style={styles.tierCard}
-                  start={{ x: 0, y: 0 }}
-                  end={{ x: 1, y: 1 }}
-                >
+                <View style={styles.tierCard}>
+                  <LinearGradient
+                    colors={['#FFFFFF', '#F7F2FF']}
+                    style={StyleSheet.absoluteFill}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 0, y: 1 }}
+                  />
                   <Image 
                     source={tierIcons[tier as keyof typeof tierIcons]}
                     style={styles.tierIcon}
@@ -179,20 +184,18 @@ const HomePage: React.FC = () => {
                     <Text style={styles.benefitText}>• {index === 3 ? '8' : index === 2 ? '4' : index + 1} TELUS 1-day Roaming Pass{index > 0 ? 'es' : ''}</Text>
                     <Text style={styles.benefitText}>• Complimentary Mobile Klinik screen protector service{index > 0 ? ' and MyPet Vet Tech Consult' : ''}</Text>
                   </View>
-                </LinearGradient>
+                </View>
               </View>
             )}
             keyExtractor={(item: string) => item}
-            pagingEnabled
             onMomentumScrollEnd={(event: any) => {
               const contentOffset = event.nativeEvent.contentOffset.x;
               const viewSize = event.nativeEvent.layoutMeasurement.width;
               const newIndex = Math.round(contentOffset / viewSize);
               setCurrentTierIndex(newIndex);
             }}
-            snapToInterval={Dimensions.get('window').width}
-            snapToAlignment="center"
-            decelerationRate="fast"
+            disableIntervalMomentum
+            pagingEnabled
             getItemLayout={(data: any, index: number) => ({
               length: Dimensions.get('window').width,
               offset: Dimensions.get('window').width * index,
@@ -226,7 +229,7 @@ const HomePage: React.FC = () => {
           </TouchableOpacity>
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 };
 
@@ -237,92 +240,92 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    backgroundColor: '#fff',
   },
   contentContainer: {
     flexGrow: 1,
+    backgroundColor: '#fff',
   },
   heroSection: {
-    padding: 24,
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: height * 0.38,
     borderBottomLeftRadius: 24,
     borderBottomRightRadius: 24,
     overflow: 'hidden',
+    backgroundColor: '#4B286D',
+    marginBottom: 8,
+  },
+  heroContent: {
+    paddingHorizontal: 24,
+    paddingVertical: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 280,
   },
   heroTitle: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    color: '#fff',
+    fontSize: 24,
+    fontWeight: Platform.select({ ios: '600', android: 'bold' }),
+    color: '#FFFFFF',
     textAlign: 'center',
-    marginBottom: 12,
-    fontFamily: 'Arial',
+    marginBottom: 8,
+    fontFamily: Platform.select({ ios: 'System', android: 'sans-serif-medium' }),
   },
   heroSubtitle: {
-    fontSize: 24,
-    color: '#fff',
-    textAlign: 'center',
+    fontSize: 18,
     fontWeight: '600',
-    marginBottom: 16,
-    fontFamily: 'Arial',
+    color: '#FFFFFF',
+    textAlign: 'center',
+    marginBottom: 12,
+    fontFamily: Platform.select({ ios: 'System', android: 'sans-serif' }),
   },
   heroDescription: {
-    fontSize: 16,
-    color: '#fff',
+    fontSize: 14,
+    color: '#FFFFFF',
     textAlign: 'center',
     marginBottom: 24,
-    paddingHorizontal: 20,
-    fontFamily: 'Arial',
+    lineHeight: Platform.select({ ios: 18, android: 20 }),
+    fontFamily: Platform.select({ ios: 'System', android: 'sans-serif' }),
   },
   heroButton: {
     backgroundColor: '#2B8000',
-    paddingHorizontal: 32,
-    paddingVertical: 16,
+    paddingHorizontal: Platform.select({ ios: 28, android: 32 }),
+    paddingVertical: Platform.select({ ios: 12, android: 14 }),
     borderRadius: 30,
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 4,
-      },
-      android: {
-        elevation: 4,
-      },
-    }),
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 3,
+    elevation: 4,
   },
   heroButtonText: {
-    color: '#fff',
-    fontSize: 18,
-    fontWeight: 'bold',
-    fontFamily: 'Arial',
+    color: '#FFFFFF',
+    fontWeight: Platform.select({ ios: '600', android: 'bold' }),
+    fontSize: Platform.select({ ios: 16, android: 18 }),
+    fontFamily: Platform.select({ ios: 'System', android: 'sans-serif-medium' }),
   },
   getToKnowSection: {
-    paddingTop: 24,
+    paddingTop: 12,
     paddingHorizontal: 20,
     backgroundColor: '#fff',
+    marginBottom: 12,
   },
   getToKnowTitle: {
-    fontSize: 28,
-    fontWeight: 'bold',
+    fontSize: Platform.select({ ios: 22, android: 24 }),
+    fontWeight: Platform.select({ ios: '600', android: 'bold' }),
     color: '#4B286D',
     marginBottom: 16,
-    fontFamily: 'Arial',
+    fontFamily: Platform.select({ ios: 'System', android: 'sans-serif-medium' }),
   },
   getToKnowDescription: {
     fontSize: 16,
     color: '#2B2C32',
-    lineHeight: 28,
-    marginBottom: 32,
-    fontFamily: 'Arial',
+    lineHeight: Platform.select({ ios: 20, android: 24 }),
+    marginBottom: 20,
+    fontFamily: Platform.select({ ios: 'System', android: 'sans-serif' }),
   },
   stepsContainer: {
-    marginBottom: 10,
+    marginBottom: 8,
   },
   stepItem: {
     flexDirection: 'row',
-    marginBottom: 32,
+    marginBottom: 20,
     alignItems: 'flex-start',
   },
   stepNumber: {
@@ -336,26 +339,26 @@ const styles = StyleSheet.create({
     marginRight: 16,
   },
   stepNumberText: {
-    fontSize: 24,
-    fontWeight: 'bold',
+    fontSize: Platform.select({ ios: 22, android: 24 }),
+    fontWeight: Platform.select({ ios: '600', android: 'bold' }),
     color: '#4B286D',
-    fontFamily: 'Arial',
+    fontFamily: Platform.select({ ios: 'System', android: 'sans-serif-medium' }),
   },
   stepContent: {
     flex: 1,
   },
   stepTitle: {
-    fontSize: 24,
-    fontWeight: 'bold',
+    fontSize: Platform.select({ ios: 16, android: 18 }),
+    fontWeight: Platform.select({ ios: '600', android: 'bold' }),
     color: '#2B2C32',
     marginBottom: 8,
-    fontFamily: 'Arial',
+    fontFamily: Platform.select({ ios: 'System', android: 'sans-serif-medium' }),
   },
   stepDescription: {
-    fontSize: 16,
+    fontSize: Platform.select({ ios: 14, android: 16 }),
     color: '#2B2C32',
-    lineHeight: 24,
-    fontFamily: 'Arial',
+    lineHeight: Platform.select({ ios: 20, android: 24 }),
+    fontFamily: Platform.select({ ios: 'System', android: 'sans-serif' }),
   },
   learnMoreButton: {
     flexDirection: 'row',
@@ -366,7 +369,7 @@ const styles = StyleSheet.create({
     color: '#2B8000',
     fontWeight: '600',
     marginRight: 8,
-    fontFamily: 'Arial',
+    fontFamily: Platform.select({ ios: 'Arial', android: 'sans-serif-medium' }),
   },
   learnMoreArrow: {
     fontSize: 18,
@@ -374,21 +377,23 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   featuredSection: {
-    padding: 16,
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    paddingBottom: 8,
+    backgroundColor: '#fff',
+    marginBottom: 12,
   },
   sectionTitle: {
     fontSize: 24,
     fontWeight: 'bold',
     color: '#2B2C32',
-    marginBottom: 16,
+    marginBottom: 12,
   },
   featuredScroll: {
-    marginLeft: -5,
-    marginRight: -40,
+    overflow: 'visible',
   },
   featuredScrollContent: {
-    paddingLeft: 5,
-    paddingRight: 40,
+    paddingRight: 32,
   },
   featuredCard: {
     width: 200,
@@ -417,11 +422,13 @@ const styles = StyleSheet.create({
   },
   rewardsSection: {
     paddingHorizontal: 16,
-    paddingBottom: 16,
+    paddingVertical: 12,
+    backgroundColor: '#fff',
+    marginBottom: 12,
   },
   rewardsTitle: {
-    fontSize: 24,
-    fontWeight: 'bold',
+    fontSize: 20,
+    fontWeight: Platform.select({ ios: '600', android: 'bold' }),
     color: '#4B286D',
     marginBottom: 16,
     textAlign: 'left',
@@ -438,38 +445,35 @@ const styles = StyleSheet.create({
     marginRight: 16,
     marginVertical: 8,
     shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
   },
   rewardImage: {
     width: '100%',
-    height: undefined,
+    height: Platform.select({ ios: undefined, android: 180 }),
     aspectRatio: 16 / 9,
     resizeMode: 'contain',
     borderRadius: 12,
     marginBottom: 16,
   },
   rewardCardTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
+    fontSize: Platform.select({ ios: 16, android: 18 }),
+    fontWeight: Platform.select({ ios: '600', android: 'bold' }),
     color: '#4B286D',
     marginBottom: 8,
   },
   rewardCardDescription: {
-    fontSize: 14,
+    fontSize: Platform.select({ ios: 13, android: 14 }),
     color: '#2B2C32',
-    lineHeight: 20,
+    lineHeight: Platform.select({ ios: 18, android: 20 }),
   },
   paginationDots: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 16,
+    marginTop: 12,
   },
   dot: {
     width: 8,
@@ -479,87 +483,82 @@ const styles = StyleSheet.create({
   },
   tierCardWrapper: {
     width: Dimensions.get('window').width,
-    paddingLeft: 5,
-    paddingRight: 40,
+    paddingHorizontal: 16,
   },
   tierCard: {
     width: '100%',
-    backgroundColor: '#FFFFFF',
-    borderRadius: 20,
+    backgroundColor: 'transparent',
+    borderRadius: 24,
     padding: 24,
     marginBottom: 10,
     alignItems: 'center',
-    justifyContent: 'center',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#4B286D',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.05,
-        shadowRadius: 2,
-      },
-      android: {
-        elevation: 1,
-      },
-    }),
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 3,
+    overflow: 'hidden',
   },
   tierIcon: {
-    width: 60,
-    height: 60,
-    marginBottom: 12,
+    width: 80,
+    height: 80,
+    marginBottom: 16,
     alignSelf: 'center',
   },
   tierName: {
-    fontSize: 20,
-    fontWeight: 'bold',
+    fontSize: Platform.select({ ios: 22, android: 24 }),
+    fontWeight: Platform.select({ ios: '600', android: 'bold' }),
     color: '#4B286D',
     textAlign: 'center',
     marginBottom: 8,
   },
   tierServices: {
-    fontSize: 18,
-    fontWeight: 'bold',
+    fontSize: Platform.select({ ios: 18, android: 20 }),
+    fontWeight: '600',
     color: '#2B2C32',
     textAlign: 'center',
-    marginBottom: 16,
+    marginBottom: 24,
   },
   benefitsList: {
-    gap: 8,
+    width: '100%',
+    gap: 12,
   },
   benefitText: {
-    fontSize: 14,
+    fontSize: Platform.select({ ios: 14, android: 16 }),
     color: '#2B2C32',
-    lineHeight: 20,
+    lineHeight: Platform.select({ ios: 20, android: 24 }),
   },
   ctaSection: {
     backgroundColor: '#4B286D',
-    padding: 32,
+    padding: 20,
     alignItems: 'center',
-    marginTop: 24,
+    marginTop: 12,
   },
   ctaTitle: {
-    fontSize: 32,
-    fontWeight: 'bold',
+    fontSize: Platform.select({ ios: 22, android: 24 }),
+    fontWeight: Platform.select({ ios: '600', android: 'bold' }),
     color: '#fff',
     textAlign: 'center',
     marginBottom: 16,
   },
   ctaSubtitle: {
-    fontSize: 18,
+    fontSize: Platform.select({ ios: 14, android: 16 }),
     color: '#fff',
     textAlign: 'center',
     marginBottom: 24,
   },
   ctaButton: {
     backgroundColor: '#fff',
-    paddingHorizontal: 32,
-    paddingVertical: 16,
+    paddingHorizontal: Platform.select({ ios: 28, android: 32 }),
+    paddingVertical: Platform.select({ ios: 14, android: 16 }),
     borderRadius: 30,
   },
   ctaButtonText: {
     color: '#4B286D',
-    fontSize: 18,
-    fontWeight: 'bold',
+    fontSize: Platform.select({ ios: 16, android: 18 }),
+    fontWeight: Platform.select({ ios: '600', android: 'bold' }),
   },
 });
+
 
 export default HomePage;

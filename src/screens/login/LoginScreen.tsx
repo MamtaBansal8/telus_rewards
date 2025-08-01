@@ -9,6 +9,7 @@ import {
   ScrollView,
   SafeAreaView,
   StatusBar,
+  Platform,
 } from 'react-native';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { useNavigation } from '@react-navigation/native';
@@ -113,7 +114,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 32,
-    fontWeight: 'bold',
+    fontWeight: Platform.select({ ios: '600', android: 'bold' }),
     color: '#4B286D',
     marginBottom: 32,
     textAlign: 'center',
@@ -125,14 +126,14 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#2B2C32',
     marginBottom: 8,
-    fontWeight: '500',
+    fontWeight: Platform.select({ ios: '400', android: '500' }),
   },
   input: {
     borderWidth: 1,
     borderColor: '#CCCCCC',
     borderRadius: 4,
     padding: 12,
-    fontSize: 16,
+    fontSize: Platform.select({ ios: 14, android: 16 }),
     color: '#2B2C32',
   },
   forgotLink: {
@@ -151,7 +152,7 @@ const styles = StyleSheet.create({
   loginButtonText: {
     color: '#FFFFFF',
     fontSize: 18,
-    fontWeight: 'bold',
+    fontWeight: Platform.select({ ios: '600', android: 'bold' }),
   },
   registerContainer: {
     flexDirection: 'row',
@@ -159,29 +160,29 @@ const styles = StyleSheet.create({
     marginTop: 24,
   },
   registerText: {
-    fontSize: 16,
+    fontSize: Platform.select({ ios: 14, android: 16 }),
     color: '#2B2C32',
   },
   registerLink: {
-    fontSize: 16,
+    fontSize: Platform.select({ ios: 14, android: 16 }),
     color: '#2B8000',
-    fontWeight: 'bold',
+    fontWeight: Platform.select({ ios: '600', android: 'bold' }),
   },
   emailLoginContainer: {
     alignItems: 'center',
     marginTop: 16,
   },
   emailLoginText: {
-    fontSize: 16,
+    fontSize: Platform.select({ ios: 14, android: 16 }),
     color: '#2B8000',
-    fontWeight: 'bold',
+    fontWeight: Platform.select({ ios: '600', android: 'bold' }),
   },
   secureContainer: {
     alignItems: 'center',
     marginTop: 32,
   },
   secureText: {
-    fontSize: 14,
+    fontSize: Platform.select({ ios: 12, android: 14 }),
     color: '#666666',
   },
 });

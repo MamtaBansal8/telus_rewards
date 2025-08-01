@@ -267,7 +267,7 @@ const styles = StyleSheet.create({
   },
   tab: {
     flex: 1,
-    paddingVertical: 16,
+    paddingVertical: Platform.select({ ios: 14, android: 16 }),
     backgroundColor: '#FFFFFF',
     alignItems: 'center',
     borderBottomWidth: 2,
@@ -326,7 +326,7 @@ const styles = StyleSheet.create({
   answer: {
     fontSize: 14,
     color: '#2B2C32',
-    lineHeight: 20,
+    lineHeight: Platform.select({ ios: 18, android: 20 }),
   },
 });
 
